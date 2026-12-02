@@ -15,7 +15,8 @@
 
 :root {
   /* ---------- CORES ---------- */
-  --amarelinho: rgb(252, 252, 135);
+ /* --amarelinho: rgb(252, 252, 135); */
+  --amarelinho: rgb(255, 255, 160);
   --preto: black;
   --branco: #fff;
   --darkgray: darkgray;
