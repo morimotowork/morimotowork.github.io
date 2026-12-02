@@ -73,7 +73,7 @@ body {
   background-attachment: fixed;
   line-height: var(--lh-base);
   min-width: var(--w-min);
-  margin: var(--un2);
+  margin: var(--un2) var(--un1);
 }
 
 ::selection {
