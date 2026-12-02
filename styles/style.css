@@ -1,23 +1,79 @@
+@font-face {
+  font-family: 'Univers';
+  src: url('../fonts/univers-next-regular.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Univers';
+  src: url('../fonts/univers_lt_pro_65_bold.woff2') format('woff2');
+  font-weight: bold;
+  font-style: normal;
+}
+
+
 :root {
+  /* ---------- CORES ---------- */
   --amarelinho: rgb(252, 252, 135);
+  --preto: black;
+  --branco: #fff;
+  --darkgray: darkgray;
+  --lightgray: rgb(226, 226, 226);
+  --cinza-td: rgb(253, 253, 253);
+  --sombra: rgba(0, 0, 0, 0.2);
+
+  /* ---------- TIPOGRAFIA ---------- */
+  --font: 'Univers', 'Times New Roman', Times, serif;
+  --fs-base: 13.5px;
+  --fs-g: 7rem;      /* topmessage */
+  --fs-p: .68rem;    /* legal_info */
+
+  --lh-base: 121%;
+  --lh-p: 110%;
+  --lh-g: 80%;
+
+  --ls-g: -3px;
+
+  /* ---------- UNIDADES (espaçamentos) ---------- */
+  --un0: 5px;
+  --un1: 10px;
+  --un2: 20px;
+
+  /* ---------- MEDIDAS ---------- */
+  --w-min: 850px;
+  --w-max: 1000px;
+  --w-sign: 600px;
+  --w-thumb: 45px;
+  --bg-tile: 300px;
+
+  --minheighttable: 55px;
+
+  --borda: .01rem solid var(--darkgray);
+  --drop: var(--un0) var(--un0) 0 var(--sombra);
+
+  /* ---------- MISC ---------- */
+  --blink: 1.5s;
+  --op-sign: .9;
+  --z-top: 1000;
+  --z-sign: 10;
 }
 
 html {
-  font-family: 'Times New Roman', Times, serif;
-  font-size: 15.5px;
-    -webkit-text-size-adjust: 100%;
+  font-family: var(--font);
+  font-size: var(--fs-base);
+  -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
 
 
 body {
   background-image: url(../imgs/pontinhos.jpg);
-  background-size: 300px 300px;
+  background-size: var(--bg-tile) var(--bg-tile);
   background-attachment: fixed;
-  line-height: 121%;
-  min-width: 900px;
-  margin: 10px;
-  margin-bottom: 2px;
+  line-height: var(--lh-base);
+  min-width: var(--w-min);
+  margin: 0 var(--un1);
 }
 
 ::selection {
@@ -25,7 +81,7 @@ body {
 }
 
 a, a:link {
-  color: black;
+  color: var(--preto);
 }
 
 a:hover {
@@ -41,24 +97,45 @@ p {
   padding: 0;
 }
 
-
-table {
-  max-width: 1100px;
-  margin: 0 auto;
+b {
+  font-weight: bold;
 }
 
-table, th, td {
-  border: 1px solid darkgray;
+i {
+  font-style: normal;
 }
+
+
+
 
 table {
   width: 100%;
-  filter: drop-shadow(1px 1px 0px black);
+  max-width: var(--w-max);
+  margin: 0 auto;
+  margin-top: var(--un2);
+  border-spacing: 0;
+  filter: drop-shadow(var(--drop));
+}
+
+table, th, td {
+  border: var(--borda);
 }
 
 th, td {
-  background: rgb(253, 253, 253);
+  background: var(--cinza-td);
 }
+
+tr:first-of-type {
+  background: var(--lightgray);
+
+}
+
+th {
+  background: var(--lightgray);
+  background: linear-gradient(0, var(--darkgray), var(--lightgray))
+}
+
+
 
 td {
   text-align: center;
@@ -77,9 +154,8 @@ td img, td video, td iframe {
 }
 
 .lista td img {
-  max-width: 45px;
+  max-width: var(--w-thumb);
   display: unset;
-
 }
 
 table:not(#grafico, #infos) tr:hover td {
@@ -87,7 +163,18 @@ table:not(#grafico, #infos) tr:hover td {
 }
 
 table:not(#grafico, #infos) tr:not(:first-child, :nth-child(2)):hover ::selection {
-  background-color: #fff !important;
+  background-color: var(--branco) !important;
+}
+
+#grafico td {
+  width: 25%;
+  background: none;
+}
+
+ #grafico td img,  #grafico td video {
+  width: 100%;
+  padding: 1px;
+  box-sizing: border-box;
 }
 
 #web td {
@@ -98,30 +185,23 @@ table:not(#grafico, #infos) tr:not(:first-child, :nth-child(2)):hover ::selectio
   width: calc(25% / 2);
 }
 
-#web td {
-  width: 25%;
-}
-
 #extra td:nth-last-child(-n+2) {
   width: calc(25% / 2);
 }
 
 .topmessage {
   position: fixed;
-  top: 20px;
-  left: 20px;
-  font-size: 7rem;
-  line-height: 80%;
+  top: var(--un2);
+  left: var(--un2);
+  font-size: var(--fs-g);
+  line-height: var(--lh-g);
   font-weight: bold;
-  letter-spacing: -3px;
+  letter-spacing: var(--ls-g);
   color: var(--amarelinho);
-  z-index: 1000;
+  z-index: var(--z-top);
   text-align: left;
   pointer-events: none;
-
-  animation: blinker 1.5s infinite steps(2, start);
-  animation: blinker 1.5s infinite steps(1, start);
-
+  animation: blinker var(--blink) infinite steps(1, start);
 }
 
 @keyframes blinker {
@@ -134,28 +214,78 @@ table:not(#grafico, #infos) tr:not(:first-child, :nth-child(2)):hover ::selectio
 
 
 #m-sign {
-display: none;
-width: 600px;
-position: sticky;
-top: 0px;
-left: 0;
-z-index: 10;
+  display: none;
+  width: var(--w-sign);
+  position: sticky;
+  top: 0;
+  left: 0;
+  z-index: var(--z-sign);
 }
+
 
 
 @media only screen and (min-width: 1450px) {
-#m-sign {
-  display: block;
-  opacity: .9;
-}
+  #m-sign {
+    display: block;
+    opacity: var(--op-sign);
+  }
 }
 
 
 .legal_info {
-  font-size: .68rem;
-  margin-top: 10px;
-  display: inline-block;
-  color: #fff;
-  line-height: 110%;
-  background-color: black;
+  font-size: var(--fs-p);
+  display: block;
+  text-align: center;
+  margin:  var(--un2) auto;
+  color: var(--branco);
+  line-height: var(--lh-p);
+  margin-bottom: 0;
+}
+
+
+.fulltext {
+  text-align: left;
+  padding: var(--un1);
+  box-sizing: border-box;
+  vertical-align: top;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  margin-block-start: 0;
+  margin-block-end: 0;
+  vertical-align: top;
+  list-style: square;
+}
+
+ul li {
+  list-style-position: inside;
+}
+
+#infos tr, #infos td {
+  width: 20%;
+}
+
+.title th {
+  background: var(--amarelinho);
+}
+
+
+#web tr:nth-child(even) td {
+  background: var(--lightgray); 
+}
+
+.lista tr td {
+  height: var(--minheighttable);
+}
+
+.computer {
+  width: 80px;
+  margin: auto;
+  display: block;
+}
+
+#intro {
+  margin-top: 0;
 }
