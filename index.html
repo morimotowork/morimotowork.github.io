@@ -50,11 +50,15 @@
 -->
 
 <table id="intro">
-		<tr>
-			<th colspan="6" style="background:white;">mori-moto.com (Temporary holding website)</th>
-		  </tr>
-
-		  </table>
+  <tr>
+    <th colspan="6" style="background:white;">
+      <input id="sitetitle" type="text"
+             value="mori-moto.com (Temporary holding website)"
+             aria-label="Site title"
+             spellcheck="false" autocomplete="off">
+    </th>
+  </tr>
+</table>
 
 	<table id="grafico">
 	
@@ -485,10 +489,91 @@ document.querySelectorAll('a[href$=".pdf"]').forEach(link => {
     const pop = window.open(link.href, 'pdf',
       `popup,width=${w},height=${h},left=${left},top=${top}`);
 
-    if (!pop) window.location.href = link.href; // popup blocked → open normally
+    if (!pop) window.location.href = link.href; 
     else pop.focus();
   });
 });
+
+
+
+//titulo
+(() => {
+  const title = document.getElementById('sitetitle');
+  if (!title) return;
+
+  const ORIGINAL = title.defaultValue;
+  const LIXO = 'abcdefghijklmnopqrstuvwxyz.-_()/#*%&?!;:~';
+
+  const rand  = (a, b) => a + Math.random() * (b - a);
+  const pick  = s => s[Math.floor(Math.random() * s.length)];
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const set   = v => {
+    title.value = v;
+    try { title.setSelectionRange(v.length, v.length); } catch (_) {}
+  };
+
+  let busy = false;
+
+  async function erase() {
+    let v = title.value;
+    while (v.length) {
+      const n = Math.random() < .25 ? Math.ceil(rand(2, 6)) : 1;
+      v = v.slice(0, -n);
+      set(Math.random() < .2 ? v + pick(LIXO) + (Math.random() < .5 ? pick(LIXO) : '') : v);
+      await sleep(rand(10, 55));
+    }
+    set('');
+    await sleep(rand(200, 450));
+  }
+
+  async function retype() {
+    let v = '';
+    for (const ch of ORIGINAL) {
+      const r = Math.random();
+      if (r < .10) {
+        const k = Math.ceil(rand(1, 3));
+        for (let i = 0; i < k; i++) { v += pick(LIXO); set(v); await sleep(rand(30, 90)); }
+        await sleep(rand(120, 350));
+        for (let i = 0; i < k; i++) { v = v.slice(0, -1); set(v); await sleep(rand(25, 60)); }
+      } else if (r < .15 && ch.toLowerCase() !== ch.toUpperCase()) {
+        set(v + (ch === ch.toUpperCase() ? ch.toLowerCase() : ch.toUpperCase()));
+        await sleep(rand(100, 250));
+        set(v); await sleep(rand(40, 80));
+      } else if (r < .19) {
+        set(v + ch + ch); await sleep(rand(90, 200));
+        set(v); await sleep(rand(30, 60));
+      } else if (r < .23) {
+        await sleep(rand(300, 800));
+      }
+      v += ch;
+      set(v);
+      await sleep(ch === ' ' ? rand(60, 160) : rand(25, 110));
+    }
+  }
+
+  const PAUSA = 800;  
+  let timer = null;
+
+  async function show() {
+    busy = true;
+    title.classList.add('glitching');
+    await erase();
+    await retype();
+    title.classList.remove('glitching');
+    busy = false;
+  }
+
+  title.addEventListener('beforeinput', (e) => {
+    if (busy) e.preventDefault();
+  });
+
+  title.addEventListener('input', () => {
+    if (busy) return;
+    clearTimeout(timer);
+    timer = setTimeout(show, PAUSA);
+  });
+
+})();
 	</script>
 </footer>	
 
