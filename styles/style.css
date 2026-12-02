@@ -291,6 +291,10 @@ ul li {
   margin-top: 0;
 }
 
+#intro, #intro tr, #intro th, #intro input {
+  border-radius: var(--un1);
+}
+
 
 #sitetitle {
   font: inherit;
