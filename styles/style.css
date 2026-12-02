@@ -272,7 +272,7 @@ ul li {
 }
 
 
-#web tr:nth-child(even) td {
+.lista tr:nth-child(even) td {
   background: var(--lightgray); 
 }
 
